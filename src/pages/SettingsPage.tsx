@@ -236,7 +236,7 @@ export function SettingsPage() {
                 <label className="field-label"><span>등록자</span><select value={editMemberId} onChange={(event) => setEditMemberId(event.target.value)} required><option value="">등록자를 선택해 주세요</option>{data.members.map((member) => <option key={member.id} value={member.id}>{member.name}</option>)}</select></label>
                 <label className="field-label"><span>등록 날짜와 시간</span><span className="date-time-input"><CalendarClock /><input type="datetime-local" value={editCreatedAt} max={toLocalDateTimeInput(new Date().toISOString())} onChange={(event) => setEditCreatedAt(event.target.value)} required /></span></label>
               </div>
-              <div className="admin-edit-warning"><CircleAlert /><p>등록일을 바꾸면 14일 판정과 방출 예정·무티고을 이동 가능 상태가 즉시 달라질 수 있어요.</p></div>
+              <div className="admin-edit-warning"><CircleAlert /><p>등록일을 바꾸면 판정일과 승격·방출 예정 상태가 즉시 달라질 수 있어요.</p></div>
               <button className="primary-button" disabled={mutations.updateSong.isPending || !editTitle.trim() || !editArtist.trim() || !editMemberId || !editCreatedAt}>{mutations.updateSong.isPending ? <><LoaderCircle className="spin" /> 저장 중...</> : <><Save /> 변경사항 저장</>}</button>
             </div>
           ) : null}

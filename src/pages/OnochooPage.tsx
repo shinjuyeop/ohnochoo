@@ -57,10 +57,10 @@ export function OnochooPage() {
       })}{!filtered.length ? <div className="empty-card large"><Music2 /><h3>조건에 맞는 곡이 없어요</h3><p>다른 필터나 검색어를 사용해 보세요.</p></div> : null}</div>
       <Dialog open={rulesOpen} onOpenChange={setRulesOpen} title="오노추 판정 기준">
         <div className="dialog-body rule-list">
-          <article><span className="rule-dot promote" /><div><b>승격 후보</b><p>승격 수가 방출 수보다 3개 이상 많으면 후보가 됩니다.</p></div></article>
-          <article><span className="rule-dot ready" /><div><b>무티고을 이동 가능</b><p>등록 후 14일이 지나고 승격 조건을 만족한 곡입니다.</p></div></article>
-          <article><span className="rule-dot release" /><div><b>방출 예정</b><p>14일이 지났지만 아직 승격 조건을 만족하지 못했어요.</p></div></article>
-          <article><span className="rule-dot pending" /><div><b>평가 중</b><p>등록 후 14일 미만이며 승격 조건을 충족하지 않은 곡입니다.</p></div></article>
+          <article><b className="status-promote">승격 후보</b><p>승격 수가 방출 수보다 3개 이상 많으면 후보가 됩니다.</p></article>
+          <article><b className="status-ready">승격 예정</b><p>등록 후 14일이 지나 승격 조건을 만족하면 관리자가 무티고을로 옮길 수 있어요.</p></article>
+          <article><b className="status-release">방출 예정</b><p>14일이 지났지만 아직 승격 조건을 만족하지 못했어요.</p></article>
+          <article><b>평가 중</b><p>등록 후 14일 미만이며 승격 조건을 충족하지 않은 곡입니다.</p></article>
         </div>
       </Dialog>
     </div>

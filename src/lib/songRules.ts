@@ -128,7 +128,7 @@ export function isMutigoeulReady(song: Song, promoted: number, released: number,
 
 export function getSongStatus(song: Song, promoted: number, released: number, now = Date.now()) {
   if (isMutigoeulReady(song, promoted, released, now)) {
-    return { label: "무티고을 이동 가능", tone: "ready" as const };
+    return { label: "승격 예정", tone: "ready" as const };
   }
   if (isPromotionTarget(promoted, released)) {
     return { label: "승격 후보", tone: "promote" as const };

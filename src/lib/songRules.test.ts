@@ -91,9 +91,9 @@ describe("무티고을 이동 가능 여부", () => {
   });
 
   it("조건에 맞는 상태 라벨을 반환한다", () => {
-    expect(getSongStatus(song(), 5, 2, NOW).label).toBe("무티고을 이동 가능");
+    expect(getSongStatus(song(), 5, 2, NOW)).toEqual({ label: "승격 예정", tone: "ready" });
     expect(getSongStatus(song({ createdAt: new Date(NOW).toISOString() }), 5, 2, NOW).label).toBe("승격 후보");
-    expect(getSongStatus(song(), 4, 2, NOW).label).toBe("방출 예정");
+    expect(getSongStatus(song(), 4, 2, NOW)).toEqual({ label: "방출 예정", tone: "release" });
   });
 });
 
